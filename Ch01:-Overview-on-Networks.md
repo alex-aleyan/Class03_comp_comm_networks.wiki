@@ -24,7 +24,7 @@ Note:
 * **bandwidth** - refers to either **Data Rate** or **Throughput**, but mostly used as a synonym for data rate.
 
 Units:
-* kb (kilo bit): 1,000 bits
-* kB (kilo byte): 8 * 1,000 = 8,000 bits or 1,000 Bytes.
-* Kib(kibi bit): 1,024 bits
-* KiB (kibi byte): 8 * 1,024 = 8,096 bits or 1,024 Bytes.
+* **kb (kilo bit)**: 1,000 bits
+* **kB (kilo byte)**: 8 * 1,000 = 8,000 bits or 1,000 Bytes.
+* **Kib (kibi bit)**: 1,024 bits
+* **KiB (kibi byte)**: 8 * 1,024 = 8,096 bits or 1,024 Bytes.
