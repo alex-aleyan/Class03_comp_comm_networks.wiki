@@ -53,3 +53,15 @@ Note: RFC 1700 specifies that Internet protocols use big-endian byte order (a.k.
 * Datagram forwarding is used both by Ethernet switches and by IP routers. Switching vs Routing. :
   * **Switching Devices**: acting at the **LAN layer** and forwarding packets based on the **LAN address**. **Destinations** in Ethernet forwarding tables are **individual nodes**
   * **Routers**: acting at the **IP layer** and forwarding on the **IP address**. The **destinations** in **IP routers** are **entire networks** (that is, sets of nodes). ??? So they forward based on the IP Prefix (subnet)?
+
+### Traffic Engineering 
+* **traffic engineering**: any intentional selection of one route over another, or any elevation of the
+priority of one class of traffic.
+* **Distance-Vector Routing-Update Algorithms**: build forwarding tables on their own, but those tables are greatly influenced by the administrative assignment of link costs.
+* **Pure Datagram Forwarding**: used at either the LAN or the IP layer, the path taken by a packet is determined solely by its destination, and traffic engineering is limited to the choices made between alternative paths.
+* Traffic Routine can be influenced by:
+  * taking Quality-of-Service information into account.
+  * having the network manager assigning traffic a higher priority queues.
+* Traffic Engineering Limitations:
+  * At LAN Layer: limited to software defined networking.
+  * At IP Layer: more strategies are available.
