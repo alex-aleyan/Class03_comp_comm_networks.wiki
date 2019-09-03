@@ -41,3 +41,5 @@ Units:
   * Ethernet Headers (Link Layer) - typically 14 bytes,
   * IP headers (Internet Protocol Layer) - 20 bytes.
   * TCP headers (Transport Layer) - 20 bytes.
+
+Note: RFC 1700 specifies that Internet protocols use big-endian byte order (a.k.a. network byte order).
