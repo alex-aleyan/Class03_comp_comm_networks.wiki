@@ -63,5 +63,5 @@ priority of one class of traffic.
   * taking Quality-of-Service information into account.
   * having the network manager assigning traffic a higher priority queues.
 * Traffic Engineering Limitations:
-  * At LAN Layer: limited to software defined networking.
-  * At IP Layer: more strategies are available.
+  * At LAN Layer: limited to software defined networking (see Ch2.8 Software defined Networking).
+  * At IP Layer: more strategies are available (see Ch20 QoS).
