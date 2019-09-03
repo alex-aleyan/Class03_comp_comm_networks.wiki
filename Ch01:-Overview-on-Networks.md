@@ -46,4 +46,10 @@ Note: RFC 1700 specifies that Internet protocols use big-endian byte order (a.k.
 
 ### DATAGRAM FORWARDING: A Packet Delivery Method:
 * In this method, packet headers contain a destination address. Based on the destination address, the intervening switches or routers forward the packet to the correct destination.
-
+* In Datagram Forwarding: each packet is forwarded “in isolation”; the switches involved do not have any awareness of any higher-layer logical connections established between endpoints.
+* Each Switch/Router contains a **forwarding table** of ```destination address, next_hop``` pairs.
+* When packet arrives to the switch, the switch looks up the destination address in the ** forwarding table** to determine **next_hop** (immediate-neighbor's address or switch's port).
+* **destination entries** in the **forwarding table** don't have to match the **destination address** of the arrived packet. It can forward the packet based on the IP Prefix towards the correct subnet/LAN.
+* Datagram forwarding is used both by Ethernet switches and by IP routers. Switching vs Routing. :
+  * **Switching Devices**: acting at the **LAN layer** and forwarding packets based on the **LAN address**. **Destinations** in Ethernet forwarding tables are **individual nodes**
+  * **Routers**: acting at the **IP layer** and forwarding on the **IP address**. The **destinations** in **IP routers** are **entire networks** (that is, sets of nodes). ??? So they forward based on the IP Prefix (subnet)?
