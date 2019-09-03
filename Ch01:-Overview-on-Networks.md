@@ -37,3 +37,7 @@ Units:
 * Packets are often referred to as:
   * **frames** at the **LAN layer (MAC)**
   * **segments** at the **Transport layer (TCP)**.
+* Each layer adds its own header. 
+  * Ethernet Headers (Link Layer) - typically 14 bytes,
+  * IP headers (Internet Protocol Layer) - 20 bytes.
+  * TCP headers (Transport Layer) - 20 bytes.
