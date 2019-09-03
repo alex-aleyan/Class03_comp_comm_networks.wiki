@@ -1,5 +1,5 @@
 ### Network Essentials: 
-* **Layer1: Local Area Networks (LAN) Layer** or **Link Layer** - “physical” networks that provide the connection between machines.
+* **Layer1: Local Area Networks (LAN) Layer** or **Link Layer** or **MAC Layer** - “physical” networks that provide the connection between machines.
   * Physical Layer (Layer 1.0) - electrical/optical/radio connections.
   * Logical Layer (Layer 1.1) - Layer 1 of network stack.
 * **Layer2: IP Layer** or **Internet Protocol Layer** - provides an abstraction for connecting multiple LANs into the Internet.
@@ -28,3 +28,12 @@ Units:
 * **kB (kilo byte)**: 8 * 1,000 = 8,000 bits or 1,000 Bytes.
 * **Kib (kibi bit)**: 1,024 bits
 * **KiB (kibi byte)**: 8 * 1,024 = 8,096 bits or 1,024 Bytes.
+
+### Packets:
+* **Packets**: modest-sized, 8-bit wide, buffers of data, transmitted as a unit through some shared set of links.
+* **Packet Header**: contains delivery information 
+  * in **Datagram Forwarding** header contains Destination Address.
+  * in **Circuit-Switching** header contains connection identifier.
+* Packets are often referred to as:
+  * **frames** at the **LAN layer (MAC)**
+  * **segments** at the **Transport layer (TCP)**.
