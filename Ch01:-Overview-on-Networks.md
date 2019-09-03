@@ -43,3 +43,7 @@ Units:
   * TCP headers (Transport Layer) - 20 bytes.
 
 Note: RFC 1700 specifies that Internet protocols use big-endian byte order (a.k.a. network byte order).
+
+### DATAGRAM FORWARDING: A Packet Delivery Method:
+* In this method, packet headers contain a destination address. Based on the destination address, the intervening switches or routers forward the packet to the correct destination.
+
