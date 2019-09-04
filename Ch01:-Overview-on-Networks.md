@@ -65,3 +65,12 @@ priority of one class of traffic.
 * Traffic Engineering Limitations:
   * At LAN Layer: limited to software defined networking (see Ch2.8 Software defined Networking).
   * At IP Layer: more strategies are available (see Ch20 QoS).
+
+### Routing Loops:
+* Routing Loop: 
+  * result from a set of entries in the forwarding tables that cause some packets to circulate endlessly.
+  * occur due to the distributed nature of the forwarding tables creation process - no global authority to detect inconsistencies.
+  * prevented by disallowing loops in the network topology.
+* linear routing loop - occurs in networks where the underlying link topology is loop-free and a packet is forwarded back and forth via the same physical link.
+  * linear routing loops are prevented by not having the switches forward a packet back out the interface by which it arrived.
+* IP Layer provided an 8-bit Time To Live (TTL) field in the IP Header. Set by sender and decremented by 1 at each hop. Packet is discarded when TTL = 0
