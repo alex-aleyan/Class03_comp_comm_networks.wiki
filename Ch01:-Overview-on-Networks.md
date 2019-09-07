@@ -87,5 +87,5 @@ priority of one class of traffic.
   * happen when the inbound interface has a higher bandwidth than the outbound interface.
   * traffic arriving on multiple inputs and all destined for the same output.
 * Typical Solution:
-  * queueing packets if packets are arriving faster than they can be sent.
+  * queuing packets if packets are arriving faster than they can be sent.
   * drop the packets that arrive after the queue is full.
