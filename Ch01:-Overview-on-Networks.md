@@ -80,7 +80,8 @@ priority of one class of traffic.
 
 ### Congestion (bottle neck issue; most packet losses are due to congestion)
 * **Congestion**: packets arriving faster than they can be sent out.
-* Monitoring links and routers for congestion is used to determine the parts of the network to upgrade.
+* Monitoring links and routers for congestion is used to determine the parts of the network that could use an upgrade.
+* Congestion does not mean that a network has a shortage of bandwidth but simply the network’s feedback that the maximum transmission rate has been reached. However, congestion is a sign of a problem in real-time networks and can be addressed by limiting the acceptance of new connections until sufficient resources are available.
 * **Congestion** is considered to happen when
   * the queue is just beginning to build up (known as **knee/contention**; the slope of the load vs throughput graph flattens)
   * the point where the queue is full and packets are lost (cliff: packet losses may lead to a precipitous decline in throughput).
