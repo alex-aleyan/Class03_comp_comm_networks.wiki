@@ -78,5 +78,14 @@ priority of one class of traffic.
   * avoids **linear routing loops** by not having switches forward a packet back out the interface by which it arrived.
 * **IP Layer** - provided an 8-bit Time To Live (TTL) field in the IP Header. Set by sender and decremented by 1 at each hop. Packet is discarded when TTL = 0.
 
-### Congestion (bottle neck issue)
+### Congestion (bottle neck issue; most packet losses are due to congestion)
 * **Congestion**: packets arriving faster than they can be sent out.
+* **Congestion** is considered to happen when
+  * the queue is just beginning to build up (known as **knee/contention**; the slope of the load vs throughput graph flattens)
+  * the point where the queue is full and packets are lost (cliff: packet losses may lead to a precipitous decline in throughput).
+* Typical Causes:
+  * happen when the inbound interface has a higher bandwidth than the outbound interface.
+  * traffic arriving on multiple inputs and all destined for the same output.
+* Typical Solution:
+  * queueing packets if packets are arriving faster than they can be sent.
+  * drop the packets that arrive after the queue is full.
