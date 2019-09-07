@@ -77,3 +77,6 @@ priority of one class of traffic.
   * avoids **nonlinear routing loops** by disallowing loops in the underlying network topology.
   * avoids **linear routing loops** by not having switches forward a packet back out the interface by which it arrived.
 * **IP Layer** - provided an 8-bit Time To Live (TTL) field in the IP Header. Set by sender and decremented by 1 at each hop. Packet is discarded when TTL = 0.
+
+### Congestion (bottle neck issue)
+* **Congestion**: packets arriving faster than they can be sent out.
