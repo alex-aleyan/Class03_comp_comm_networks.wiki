@@ -132,3 +132,18 @@ priority of one class of traffic.
 * **Unicast** traffic addressed to a single, particular host
 * **Forwarding table**
   * used to store <host,interface> pair or <host, next_hop> pair.
+
+### IP Internet Protocol
+* allows scaling to enormous size without producing unmanageably large forwarding tables.
+* **IP Networks** used to be viewed as internetworks of basic** LAN**s; nowadays Internet is viewed as a one large network.
+* **IP** is best effort system - acknowledgment/retransmission are not implemented at the **IP Layer**.
+* **IP** provides
+  * **Addressing and Routing** mechanism.
+  * **Fragmentation** (a.k.a. **Segmentation**): division of large packets into multiple smaller ones; packets up to **576 bytes** required to be supported.
+* **IP Headers**:
+  * contain an **IP Address** and **IP Type**.
+  * **Ethernet Header** stays with a packet for **one hop** only
+  * **IP Header** stays with a packet for its entire journey across the Internet.
+* **IP Address** consists of **Network Part** (locator; aka network number, network address, network prefix) and **Host Part** (identifier).
+  * The **network/host division** point (**network mask**) is not carried within the **IP Header**; routers negotiate this division point when they negotiate the **next_hop** forwarding information.
+  * **Hosts** on the same **physical LAN** share the same **network prefix** and thus are part of the same **IP network**.
