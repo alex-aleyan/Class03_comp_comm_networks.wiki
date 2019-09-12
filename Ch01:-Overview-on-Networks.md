@@ -122,5 +122,13 @@ priority of one class of traffic.
   * Switching prevents host-based eavesdropping; encryption further resolves this issue.
 * **MAC Address (Physical Address, Hardware Address, Ethernet Address)** is assigned during manufacturing and is unique.
 * **IP Address** is assigned administratively by local site.
-
-
+* If arriving packet's MAC Address matches the MAC of the network interface (port, NIC) it arrived onto, the packet is forwarded to the attached CPU via an Interrupt.
+* Broadcast Address:
+  * Ethernet has a designated boardcast address.
+  * if a switch received a broadcast address, it forwards the packet on every port except the one it received it on.
+  * Typical broadcast queries:
+    * "Will the designated server please answer"
+    * "will the host with the given IP address please tell me you MAC" (by **ARP Protocol**; used for **forwarding tables**)
+* **Unicast** traffic addressed to a single, particular host
+* **Forwarding table**
+  * used to store <host,interface> pair or <host, next_hop> pair.
