@@ -95,5 +95,25 @@ priority of one class of traffic.
 ### Packets (continued):
 * Packets are the key to supporting shared transmission lines.
 * Packets allow the multiplexing of multiple communications channels over a single cable and avoids using a dedicated physical line between every pair of machines. **Virtual Circuits** (Ch3.4) between every pair of machines in a data center are common; see 3.4 Virtual Circuits).
-* Packets have a maximum packet size which determines the max time (the time it takes to send a signle max sized packet) a sender can take over a transmission line before other senders get a chance.
-* 
+* Packets have a maximum packet size:
+  * maximum packet size determines the max time (the time it takes to send a signle max sized packet) a sender can take over a transmission line before other senders get a chance.
+  * drawback to large packets is that, if the packet is corrupted, the entire packet must be re-transmitted.
+* Total Packet delay from Source to Sink: Total Delay = Bandwidth D + Propagation D + Store-n-Forward D + Queuing D
+  * Bandwidth Delay = Bytes to Send / Bandwidth; a per link delay; example: sending 1000 Bytes at 20 Bytes/millisecond will take 50 ms
+  * Propagation Delay due to the speed of light. The time it takes the electrical signal to propagate thru the cable.
+  * Queuing Delay: waiting in line at busy routers. 
+    * can exceed 1 sec but generally less that 10ms and often less than 1ms.
+    * the only delay reducible thru careful engineering.
+
+### LANs and Ethernet.
+* Local-area Network consists of:
+  * **physical links** (serial lines)
+  * **hardware** connecting hosts to the links
+  * **protocols** to make everything work together.
+* Ethernet is the most common type of LAN.
+* Unsiwtched Ethernet: 
+  * allows more than 2 stations to tap into a single line.
+  * data collision can occur thus reducing the throughput. Mediation is often implemented to detect collisions.
+  * password sniffing poses a security threat since everyone on the line received the message transmitted by the sender (nodes communication on a single line is essentially a broadcast).
+* Almost all Ethernet is fully switched nowadays.
+
