@@ -116,4 +116,11 @@ priority of one class of traffic.
   * data collision can occur thus reducing the throughput. Mediation is often implemented to detect collisions.
   * password sniffing poses a security threat since everyone on the line received the message transmitted by the sender (nodes communication on a single line is essentially a broadcast).
 * Almost all Ethernet is fully switched nowadays.
+  * Switching eliminates most ethernet collisions, but introduced queuing issues
+  * **Ethernet Switch Queues** rarely fill up.!
+  * **IP Router Queues** do get filled up!
+  * Switching prevents host-based eavesdropping; encryption further resolves this issue.
+* **MAC Address (Physical Address, Hardware Address, Ethernet Address)** is assigned during manufacturing and is unique.
+* **IP Address** is assigned administratively by local site.
+
 
