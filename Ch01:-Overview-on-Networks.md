@@ -91,3 +91,9 @@ priority of one class of traffic.
 * Typical Solution:
   * queuing packets if packets are arriving faster than they can be sent.
   * drop the packets that arrive after the queue is full.
+
+### Packets (continued):
+* Packets are the key to supporting shared transmission lines.
+* Packets allow the multiplexing of multiple communications channels over a single cable and avoids using a dedicated physical line between every pair of machines. **Virtual Circuits** (Ch3.4) between every pair of machines in a data center are common; see 3.4 Virtual Circuits).
+* Packets have a maximum packet size which determines the max time (the time it takes to send a signle max sized packet) a sender can take over a transmission line before other senders get a chance.
+* 
