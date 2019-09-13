@@ -157,3 +157,30 @@ priority of one class of traffic.
   * routers are better positioned to accept **reservations** and to make **quality-of-service** guarantees (currently difficult with Voice-over-IP aka VoIP,).
   * The most common IP packet loss is **router queue overflows** due to network **congestion** (Packet
 losses due to packet corruption are rare). In **Connectionless network hosts can overwhelm a router causing **queue overflow**.
+
+### IP Forwarding:
+* IP routers use datagram forwarding using forwarding tables.
+* The **forwarding tables** used by IP Layer specify destination as **network prefixes** 
+  * the goal of IP Forwarding is to deliver packets to the correct LAN (not host), and a separate process delivers the packets to the correct host.
+  * building **<network prefixes,port>** pair forwarding tables (as opposed a list of exact addresses reachable per each port) is the key to IP Scalability'
+    * reduces the size of the forwarding-table entries.
+    * yields faster look-up time.
+    * saves processing bandwidth and overhead a router would require too process individual addresses.
+* terminology
+  * **Forwarding** - packet forwarding process.
+  * **Routing** - the mechanisms by which the forwarding tables are maintained and updated.
+* How IP Forwarding works:
+  * First, source host determines if destination host is on the same LAN but comparing source host's network prefix to the destination host's network prefix.
+    * if the network prefixes match
+      * the two hosts are on the same LAN.
+      * source host therefore will use **direct LAN delivery** by looking up the physical address (MAC) for destination host (most likely using ARP Protocol).
+      * all done!
+    * if the network prefixes don't match
+      * Source host looks up the router to use.
+      * the source host uses the MAC of the router to send the packet (the routers along the route continuously replace the MAC but not the IP address of the destination host in the packet).
+      * when a router receives the packet, 
+        * it strips off the LAN Header (Data Link Layer), but leaves the IP Header.
+        * using the network prefix of the destination ip address, the router determines if any of its interfaces are on the same LAN address.
+          * if yes, then router uses direct LAN delivery to the destination host.
+          * if no, then the router looks up the **forwarding table** to look up the port for next hop and uses direct LAN delviery to the next router using next router's MAC address in the LAN Header (Data Link Layer) while changing the IP Header unchaged,
+      * The above step is repeated from router to router until the packet reaches the destination.
