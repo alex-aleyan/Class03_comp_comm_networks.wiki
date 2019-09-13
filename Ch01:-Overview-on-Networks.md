@@ -136,7 +136,6 @@ priority of one class of traffic.
 ### IP Internet Protocol
 * allows scaling to enormous size without producing unmanageably large forwarding tables.
 * **IP Networks** used to be viewed as internetworks of basic** LAN**s; nowadays Internet is viewed as a one large network.
-* **IP** is best effort system - acknowledgment/retransmission are not implemented at the **IP Layer**.
 * **IP** provides
   * **Addressing and Routing** mechanism.
   * **Fragmentation** (a.k.a. **Segmentation**): division of large packets into multiple smaller ones; packets up to **576 bytes** required to be supported.
@@ -147,3 +146,14 @@ priority of one class of traffic.
 * **IP Address** consists of **Network Part** (locator; aka network number, network address, network prefix) and **Host Part** (identifier).
   * The **network/host division** point (**network mask**) is not carried within the **IP Header**; routers negotiate this division point when they negotiate the **next_hop** forwarding information.
   * **Hosts** on the same **physical LAN** share the same **network prefix** and thus are part of the same **IP network**.
+* **IP** is best effort (connectionless) system - acknowledgment/retransmission are not implemented at the **IP Layer**.
+* TCP Layer residing on top of the IP Layer provides a connection-oriented network. 
+  * *virtual-circuit switching** can be used to implement a connection-oriented network (alternative to datagram switching).
+* Connectionless networking Benefits:
+  * more reliable conceptually : routers do not retain a connection state and therefore cannot lose connection state.
+  * path taken by packets in higher-level connetion can be dynamically rerouted.
+  * makes it harder for providers to bill by the connetion.
+* Connection-oriented networking Benefits:
+  * routers are better positioned to accept **reservations** and to make **quality-of-service** guarantees (currently difficult with Voice-over-IP aka VoIP,).
+  * The most common IP packet loss is **router queue overflows** due to network **congestion** (Packet
+losses due to packet corruption are rare). In **Connectionless network hosts can overwhelm a router causing **queue overflow**.
