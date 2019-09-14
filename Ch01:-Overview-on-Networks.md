@@ -158,7 +158,7 @@ priority of one class of traffic.
   * The most common IP packet loss is **router queue overflows** due to network **congestion** (Packet
 losses due to packet corruption are rare). In **Connectionless network hosts can overwhelm a router causing **queue overflow**.
 
-### IP Forwarding:
+### IP Forwarding (Layer 3):
 * IP routers use datagram forwarding using forwarding tables.
 * The **forwarding tables** used by IP Layer specify destination as **network prefixes** 
   * the goal of IP Forwarding is to deliver packets to the correct LAN (not host), and a separate process delivers the packets to the correct host.
@@ -199,3 +199,26 @@ losses due to packet corruption are rare). In **Connectionless network hosts can
         * Technical Information (how and where route)
         * Policy Information (legal or commercial specs)
 * Note: residential routers involve *network address translation** (aka IP masquerading)
+* Shortcomings: 
+  * IP Layer only supports sendint to a specific host and not the application running on the host.
+  * IP Routing is best-effort mechanism and does not guarantee packet delivery; packets do get lost.
+  * IP Routing does not guarantee data arrival in order; it can arrive out of order.
+
+### Transport (Layer 4)
+* Transmission Control Protocol (TCP) is the most popular Transport Layer (L4) mechanism:
+* TCP adds these features:
+  * reliability: TCP numbers each packet, and causes packet retransmission if a packet is lost. Receiver acknowledges data arrival.
+  * connection-orientation: manages connection so application does not have to.
+  * stream-orientation: TCP buffers and fragments data appropriately for the network so the application does not have to do that.
+  * port numbers: used to specify source and destination applications on the hosts.
+  * throughput management: TCP maximizes throughput while avoiding network congestion.
+* TCP endpoints are sockets addresses consisting of **<host,port>** attributes.
+* **Servers* open sockets and listen for the connections to those sockets.
+* **Client** initiates a connection to a server.
+* Web Browsing: done via TCP Connection using a server socket with socket address **<server_ip, application port>** 
+* **Sliding Windows Algorithm**: 
+  * keeps multiple packet in route at the time.
+  * **window size** is a number of packets simultaneously in transit.
+  * Initiates transmission with a specific number of packets (windows size); for each received acknowledgement, a new packet is transmitted.
+  * minimized the **store-and-forward** delay and **propagation** delay - as a result of windowing they count once for the entire windowful and not per packet.
+  * provides automatic brake on congestion - queue at any switch/router cannot exceed the **window size**; as opposed to **constant-rate** transmission which causes queue overflow once available bandwidth drops.
