@@ -239,3 +239,15 @@ losses due to packet corruption are rare). In **Connectionless network hosts can
 * Two classic traffic patterns:
   * **interactive/bursty** communications (ssh, telnet) - long idle times between short bursts.
   * **bulk file transfers** - downloading a webpage, or scp a file over ethernet.
+
+### Content Distribution Network (CDN):
+* CDN Network replicates site's content over multiple datacenters (aka Points of Presence PoP, nodes, access points, edge servers).
+* Users are served by nearest datacenter.
+* Data is categorizes as:
+  * **static content** - the data like uploaded videos, ads and such that don't change over time.
+  * **dynamic content** - the data like comments, blog posts and such that change over time.
+* Depending on CDN strategy, both dynamic and static content may get replicated among the data centers (aka edge servers).
+* Finding edge server closest to the user; 3 techniques are used:
+  1. edge servers are given different IP Addresses and DNS is configured to provide the users the IP Addresses of the closest edge servers.
+  1. each server has the same IP address and anycast routing is used to route traffic from the user to the closest edge server.
+  1. for HTTP application, a centralized server looks up the location of the user and redirects the web page to the closest edge server.
