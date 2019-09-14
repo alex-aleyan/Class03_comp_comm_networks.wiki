@@ -222,3 +222,20 @@ losses due to packet corruption are rare). In **Connectionless network hosts can
   * Initiates transmission with a specific number of packets (windows size); for each received acknowledgement, a new packet is transmitted.
   * minimized the **store-and-forward** delay and **propagation** delay - as a result of windowing they count once for the entire windowful and not per packet.
   * provides automatic brake on congestion - queue at any switch/router cannot exceed the **window size**; as opposed to **constant-rate** transmission which causes queue overflow once available bandwidth drops.
+* Ideal Window Size: a window of packets that takes one round-trip (why round trip? round - meaning packets get sent one way acks the other? that's not really a round trip - bad terminology choice. also ACK is sent per packet not window so the explanation is poorly worded).
+  * TCP slowly raises the window size until packet loss occurs. If a packet loss occurs, the window size is cut in half and the window climb resumes which produces a sawtooth graph of "window size vs time" that oscillates around the optimal window size.
+  * The window size optimization maximizes the available bandwidth, and limits the packet-loss events; reduces congestion as a result.
+* **head-of-line blocking**: TCP is problematic for real-time applications since losing a packet means the rest of the packet train has to wait for the re-transmission of the lost packet.
+  * **UDP** is more suitable for real time applications since:
+    * also consists of host,port pairs and includes checksum.
+    * **UDP** omits these TCP features:
+      * no connection is setup.
+      * no lost-packet detection.
+      * no automatic timeout/re-transmission.
+      * application must manage packetization (fragmentation?)
+* **Real-time Transport Protocol RTP** sits above UDP and adds additiona support for voice and video applications.
+
+### Transport Communications Patters:
+* Two classic traffic patterns:
+  * **interactive/bursty** communications (ssh, telnet) - long idle times between short bursts.
+  * **bulk file transfers** - downloading a webpage, or scp a file over ethernet.
