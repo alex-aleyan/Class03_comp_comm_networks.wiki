@@ -184,3 +184,18 @@ losses due to packet corruption are rare). In **Connectionless network hosts can
           * if yes, then router uses direct LAN delivery to the destination host.
           * if no, then the router looks up the **forwarding table** to look up the port for next hop and uses direct LAN delviery to the next router using next router's MAC address in the LAN Header (Data Link Layer) while changing the IP Header unchaged,
       * The above step is repeated from router to router until the packet reaches the destination.
+* **HIerarchical Routing** - protocols that support different net/host division points at different places in the network.
+* **Internet Backbone** - IP Routers specialized in large scale routing on the commercial internet and have forwarding-table entries covering all public IP Addresses.
+* IP Routers at non-backbone sites know all locally assigned network prefixes (200.0.0.XXX and above). If destination IP does not match any locally assigned network prefixes, the packet is routed out into the internet via ISP.
+* **Local Routers** (non-backbone) contain a **catchall default entry** covering all nonlocal network. This entry is used for packets destined to addresses with non-local prefixes.
+* IP Routers, unlike Ethernet Routers, do NOT have a flooding delivery mechanism as a fallback.
+* **Forward-table-construction Algorithms** (Ch9):
+  * when implemented by a group of routers under common management:
+    * distance-vector
+    * link-state
+  * when implemented by a group of routers not under common management:
+    * routers exchange information via **Border Gateway Protocol (BGP)**
+      * BGP bases routing on :
+        * Technical Information (how and where route)
+        * Policy Information (legal or commercial specs)
+* Note: residential routers involve *network address translation** (aka IP masquerading)
