@@ -257,4 +257,4 @@ losses due to packet corruption are rare). In **Connectionless network hosts can
 * its common to block incoming connections to an ordinary workstation/host since such host is not a server and ordinary workstations do not need to accept connections from the internet.
 * **router-based firewall**: routers have built-in firewalls which block all incoming traffic unless the traffics' destination port is listed in the router "open" and destined to a server. For non-servers, typicall all inbound connections are blocked.
 * **per-host firewall**: used on the workstations in addition to **router-based firewalls** to block all inbound connection to the host and even outbound connections when applicable.
-* Network-address translation** - implemented by routers to provide firewall protection and to conserve IPv4 addresses.
+* **Network-address translation** - implemented by routers to provide firewall protection and to conserve IPv4 addresses.
