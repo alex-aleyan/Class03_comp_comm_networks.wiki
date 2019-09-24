@@ -114,7 +114,7 @@ addresses.
   * Once host A goes down, the malicious host sends ARP Queries to take over host A's IP Address.
   * When somebody tries to connect to Host A using their security credentials, the malicious host received the secure data.
 
-### 7.10 DHCP
+### 7.10 DHCP (Dynamic Host Configuration Protocol):
 * **DHCP**: a host at startup broadcasts a query containing host's **MAC Address (LAN Address)** for the server to provide an **IP Address** (Reverse of **ARP**).
 * **DHCP** - most common mechanism by which hosts are assigned their **IP addresses** based on the host's MAC address.
 * **DHCP** started as **Reverse ARP (RARP)**; evovled into **BOOTP**, and then into **DHCP**
