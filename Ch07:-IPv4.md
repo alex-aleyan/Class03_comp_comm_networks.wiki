@@ -1,5 +1,5 @@
-### 7.8 DNS
-* DNS (Domain Name System): permits users the luxury of not needing to remember numeric IP
+### 7.8 DNS (Domain Name System)
+* DNS : permits users the luxury of not needing to remember numeric IP
 addresses.
 * makes it easy to move services from one server to another with a different IP address; as users will locate the service by DNS name and not by IP address.
 * DNS supports a wide variety of queries:
@@ -77,7 +77,7 @@ addresses.
     * IPv4 address of local DNS resolver kept in ``/etc/resolv.conf`` (the content of this file is typically updated by DHCP service at the time the host received its IPv4 address).
     * Host may run a **stub resolver** a.k.a **DNS Forwarders** locally (see ``dnsmasq`` service). **Stub Resolver** requires to know the address of site/public resolvers which are often configured statically or via DHCP.
  
-### 7.9 ARP
+### 7.9 ARP (Address Resolution Protocol)
 * **ARP** is based on the idea of host A broadcasting an ARP query containing the host B’s IPv4 address, and the host B answering it with its LAN address thus letting host A learn host B's MAC address. 
 * If host/router finds that the packet's **destination IP address** matches the **network address** of one of its interfaces, the host/router delivers the packet via the **LAN** (probably **Ethernet**) meaning the host/router looks up the **LAN address (MAC address)** corresponding to Destination IP.
 * The MAC to IP mapping is done via **Address Resolution Protocol (ARP)**
