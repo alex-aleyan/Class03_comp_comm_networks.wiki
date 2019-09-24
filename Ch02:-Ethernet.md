@@ -24,3 +24,38 @@ switch that would bring the packet closer to D. If there is no entry for D, the 
   * rule of thumb to have no more than 1000 hosts per LAN.
 
 ### 2.5: Spanning Tree Algorithm and Redundancy
+* **spanning tree** a switch-to-switch protocol to construct a subset of the switch-connections graph that has no loops and yet allows reachability of every host. 
+  * Once the spanning tree is built, links that are not part of the tree are disabled.
+  * if a link fails, a new tree is constructed, and some formerly disabled links may now return to service.
+* if you form a loop, packets with destination not already present in the forwarding tables will circulate endlessly. 
+* As long as the topology has loops and broadcast is enabled, broadcast packets might circulate
+forever.
+* physically loops allow redundancy – if one link breaks there is still 100% connectivity.
+* In Actions:
+  * The switches first elect a root node (siwtch with smallest ID).
+  * If a given segment connects to two switches that both connect to the root node: 
+    * the switch with the shorter path to the root is used; 
+    * in the event of ties, the switch with the smaller ID is used. The simplest measure of path cost is the number of hops, though current implementations generally use a cost factor inversely proportional to the bandwidth (lasrger bandwitch = smaller cost).
+* Switches use Bridge Protocol Data Units (BPDUs) sent to Multicast Address 01:08:c2:00:00:00 which contains:
+  * switch ID
+  * ID of the root switch
+  * pathcost to the root switch.
+* Switches process BPDUs looking for:
+  * a switch with a lower ID than the receiving switch already knows.
+  * a shorter path to the existing root.
+  * an equal-length path to the existing root, but via a neighbor switch with a lower ID (the tie-breaker
+rule). If there are two ports that connect to that switch, the port number is used as an additional
+tie-breaker.
+* When a switch sees a new root candidate, it sends BPDUs on all interfaces, indicating the distance. The
+switch includes the interface leading towards the root.
+* Once the process stabilizes, each switch knows:
+  * its own path to the root.
+  * which of its ports any further-out switches will be using to reach the root.
+  * for each port, its directly connected neighboring switches
+Switches prune their ports based on these rules:
+  * enable the port via which it reaches the root
+  * It enables any of its ports that further-out switches use to reach the root.
+  * If a remaining port connects to a segment to which other “segment-neighbor” switches connect as well, the port is enabled if the switch has the minimum cost to the root among those segment-neighbors, or, if a tie, the smallest ID among those neighbors, or, if two ports are tied, the port with the smaller ID.
+  * If a port has no directly connected switch-neighbors, it presumably connects to a host or segment, and
+the port is enabled.
+
